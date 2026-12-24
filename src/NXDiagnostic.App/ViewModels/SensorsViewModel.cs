@@ -10,7 +10,19 @@ using Wpf.Ui.Controls;
 
 namespace NXDiagnostic.App.ViewModels;
 
-public sealed partial class SensorRowViewModel(SensorInfo info, int order, Action<SensorRowViewModel> chartToggled) : ObservableObject
+/// <summary>One component's part of the list. It can be collapsed to its heading.</summary>
+public sealed partial class SensorGroupViewModel(string name) : ObservableObject
+{
+    [ObservableProperty]
+    public partial bool IsExpanded { get; set; } = true;
+
+    public string Name => name;
+
+    /// <summary>What screen readers say for the whole group.</summary>
+    public override string ToString() => name;
+}
+
+public sealed partial class SensorRowViewModel(SensorInfo info, SensorGroupViewModel group, int order, Action<SensorRowViewModel> chartToggled) : ObservableObject
 {
     [ObservableProperty]
     public partial string Current { get; private set; } = "";
@@ -32,6 +44,8 @@ public sealed partial class SensorRowViewModel(SensorInfo info, int order, Actio
     public partial int Slot { get; set; } = -1;
 
     public SensorInfo Info => info;
+
+    public SensorGroupViewModel Group => group;
 
     /// <summary>Main values, such as the processor's total load, go first in their group.</summary>
     public bool IsDetail => info.Role == SensorRole.None;
@@ -58,12 +72,14 @@ public sealed partial class SensorsViewModel : ObservableObject, IPage
     private readonly ObservableCollection<SensorRowViewModel> _rows = [];
     private readonly Dictionary<string, SensorRowViewModel> _byId = [];
     private readonly List<SensorRowViewModel> _charted = [];
+    private readonly Dictionary<string, SensorGroupViewModel> _groups = [];
+    private List<SensorGroupViewModel>? _collapsedBeforeSearch;
     private SensorSession? _session;
 
     public SensorsViewModel()
     {
         Rows = CollectionViewSource.GetDefaultView(_rows);
-        Rows.GroupDescriptions.Add(new PropertyGroupDescription("Info.DeviceId"));
+        Rows.GroupDescriptions.Add(new PropertyGroupDescription("Group"));
         Rows.SortDescriptions.Add(new SortDescription("Info.Hardware", ListSortDirection.Ascending));
         Rows.SortDescriptions.Add(new SortDescription("Info.DeviceId", ListSortDirection.Ascending));
         Rows.SortDescriptions.Add(new SortDescription("Info.Kind", ListSortDirection.Ascending));
@@ -102,7 +118,9 @@ public sealed partial class SensorsViewModel : ObservableObject, IPage
         {
             if (!_byId.TryGetValue(sensor.Info.Id, out var row))
             {
-                _byId[sensor.Info.Id] = row = new SensorRowViewModel(sensor.Info, _rows.Count, OnChartToggled);
+                if (!_groups.TryGetValue(sensor.Info.DeviceId, out var group))
+                    _groups[sensor.Info.DeviceId] = group = new SensorGroupViewModel(sensor.Info.DeviceName);
+                _byId[sensor.Info.Id] = row = new SensorRowViewModel(sensor.Info, group, _rows.Count, OnChartToggled);
                 row.Update(sensor);
                 _rows.Add(row);
                 if (_charted.Count == 0 && sensor.Info is { Hardware: HardwareKind.Cpu, Role: SensorRole.TotalLoad })
@@ -115,7 +133,22 @@ public sealed partial class SensorsViewModel : ObservableObject, IPage
         UpdateChart();
     }
 
-    partial void OnSearchChanged(string value) => Rows.Refresh();
+    partial void OnSearchChanged(string value)
+    {
+        // Matches must be visible while searching; afterwards the list goes back to how it was.
+        if (string.IsNullOrWhiteSpace(value))
+        {
+            _collapsedBeforeSearch?.ForEach(g => g.IsExpanded = false);
+            _collapsedBeforeSearch = null;
+        }
+        else if (_collapsedBeforeSearch is null)
+        {
+            _collapsedBeforeSearch = [.. _groups.Values.Where(g => !g.IsExpanded)];
+            _collapsedBeforeSearch.ForEach(g => g.IsExpanded = true);
+        }
+
+        Rows.Refresh();
+    }
 
     partial void OnWindowChanged(WindowOption value) => UpdateChart();
 

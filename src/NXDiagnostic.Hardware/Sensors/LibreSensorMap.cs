@@ -72,8 +72,51 @@ public static partial class LibreSensorMap
         (HardwareKind.Cpu, SensorKind.Load, _) when CoreLoad().Match(name) is { Success: true } match => match.Groups[2].Success
             ? string.Format(Strings.CoreThreadFormat, match.Groups[1].Value, match.Groups[2].Value)
             : string.Format(Strings.LogicalCoreFormat, match.Groups[1].Value),
-        _ => name,
+        _ => Translate(name),
     };
+
+    /// <summary>Names shared by many models. Anything else, such as "Vcore", stays as the library gives it.</summary>
+    private static readonly (string Pattern, string Text)[] CommonNames =
+    [
+        (@"^Temperature #(\d+)$", Strings.SensorName_Temperature),
+        (@"^Voltage #(\d+)$", Strings.SensorName_Voltage),
+        (@"^Fan #?(\d+)$", Strings.SensorName_Fan),
+        (@"^(?:Fan )?Control #(\d+)$", Strings.SensorName_FanControl),
+        (@"^CPU Fan(?: #(\d+))?$", Strings.SensorName_CpuFan),
+        (@"^(?:System|Chassis) Fan(?: #?(\d+))?$", Strings.SensorName_CaseFan),
+        (@"^System(?: #?(\d+))?$", Strings.SensorName_System),
+        (@"^(?:CMOS Battery|VBat)$", Strings.SensorName_BiosBattery),
+        (@"^(?:CPU )?Package$", Strings.SensorName_CpuPackage),
+        (@"^(?:CPU )?Core #(\d+)(?: \(SMU\))?$", Strings.SensorName_Core),
+        (@"^Core #(\d+) VID$", Strings.SensorName_CoreVid),
+        (@"^CPU Core #(\d+) Distance to TjMax$", Strings.SensorName_CoreMargin),
+        (@"^P-Core #(\d+)$", Strings.SensorName_PerformanceCore),
+        (@"^E-Core #(\d+)$", Strings.SensorName_EfficiencyCore),
+        (@"^CPU Cores$", Strings.SensorName_Cores),
+        (@"^Core Max$", Strings.SensorName_CoreMax),
+        (@"^(?:Core Average|Cores \(Average\))$", Strings.SensorName_CoreAverage),
+        (@"^Bus Speed$", Strings.SensorName_Bus),
+        (@"^GPU Core$", Strings.SensorName_GpuCore),
+        (@"^GPU Memory$", Strings.SensorName_GpuMemory),
+        (@"^GPU Memory Used$", Strings.SensorName_GpuMemoryUsed),
+        (@"^GPU Memory Free$", Strings.SensorName_GpuMemoryFree),
+        (@"^GPU Memory Total$", Strings.SensorName_GpuMemoryTotal),
+        (@"^GPU Memory Junction$", Strings.SensorName_GpuMemoryHot),
+        (@"^GPU Hot Spot$", Strings.SensorName_GpuHotSpot),
+        (@"^GPU Package$", Strings.SensorName_GpuPackage),
+        (@"^GPU Fan(?: #?(\d+))?$", Strings.SensorName_GpuFan),
+    ];
+
+    private static string Translate(string name)
+    {
+        foreach (var (pattern, text) in CommonNames)
+        {
+            if (Regex.Match(name, pattern) is { Success: true } match)
+                return string.Format(text, match.Groups[1].Value).TrimEnd();
+        }
+
+        return name;
+    }
 
     // Without the driver every logical processor is listed as a "core", so "CPU Core #9" is not the ninth physical one.
     [GeneratedRegex(@"^CPU Core #(\d+)(?: Thread #(\d+))?$")]

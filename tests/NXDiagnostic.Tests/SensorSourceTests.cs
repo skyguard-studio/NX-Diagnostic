@@ -44,6 +44,19 @@ public class SensorSourceTests
     public void Processor_load_names(string name, string expected) =>
         Assert.Equal(expected, LibreSensorMap.Name(HardwareKind.Cpu, SensorKind.Load, name));
 
+    [Theory]
+    [InlineData(HardwareKind.Motherboard, SensorKind.Temperature, "Temperature #1", "Temperatura 1")]
+    [InlineData(HardwareKind.Motherboard, SensorKind.Fan, "Fan #2", "Ventilador 2")]
+    [InlineData(HardwareKind.Motherboard, SensorKind.Fan, "CPU Fan", "Ventilador del procesador")]
+    [InlineData(HardwareKind.Motherboard, SensorKind.Fan, "System Fan #3", "Ventilador de gabinete 3")]
+    [InlineData(HardwareKind.Motherboard, SensorKind.Voltage, "Vcore", "Vcore")]
+    [InlineData(HardwareKind.Motherboard, SensorKind.Voltage, "+12V", "+12V")]
+    [InlineData(HardwareKind.Cpu, SensorKind.Power, "Core #4 (SMU)", "Núcleo 4")]
+    [InlineData(HardwareKind.Cpu, SensorKind.Power, "Package", "Procesador completo")]
+    [InlineData(HardwareKind.Gpu, SensorKind.Fan, "GPU Fan", "Ventilador de la placa")]
+    public void Common_names_are_translated(HardwareKind hardware, SensorKind kind, string name, string expected) =>
+        Assert.Equal(expected, LibreSensorMap.Name(hardware, kind, name));
+
     /// <summary>The program promises never to change fans, voltages or clocks.</summary>
     [Fact]
     public void Source_code_never_touches_hardware_control()

@@ -58,7 +58,7 @@ public sealed class LibreHardwareSource : ISensorSource
                 {
                     // The library keeps its own day of history by default; ours is enough.
                     sensor.ValuesTimeWindow = TimeSpan.Zero;
-                    _known[sensor] = known = Describe(sensor);
+                    _known[sensor] = known = Describe(sensor, part);
                 }
 
                 if (known is var (info, factor))
@@ -94,7 +94,7 @@ public sealed class LibreHardwareSource : ISensorSource
             }
         }
 
-        private (SensorInfo, double)? Describe(ISensor sensor)
+        private (SensorInfo, double)? Describe(ISensor sensor, IHardware part)
         {
             var (kind, factor) = LibreSensorMap.Unit(sensor.SensorType);
 
@@ -103,6 +103,9 @@ public sealed class LibreHardwareSource : ISensorSource
                 return null;
 
             var name = LibreSensorMap.Name(_kind, kind, sensor.Name);
+            // Boards with two monitoring chips number the sensors of each one from 1.
+            if (_kind == HardwareKind.Motherboard && hardware.SubHardware.Length > 1 && part != hardware)
+                name = $"{name} · {part.Name.Trim()}";
             var deviceName = hardware.Name switch
             {
                 "Virtual Memory" => Strings.VirtualMemory,

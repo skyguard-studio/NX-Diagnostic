@@ -47,6 +47,27 @@ public class SensorPagesTests
     }
 
     [Fact]
+    public void Collapsed_components_open_while_searching()
+    {
+        Record(
+            ("cpu", HardwareKind.Cpu, SensorKind.Load, SensorRole.TotalLoad, 12),
+            ("cpu", HardwareKind.Cpu, SensorKind.Power, SensorRole.None, 20),
+            ("gpu", HardwareKind.Gpu, SensorKind.Load, SensorRole.TotalLoad, 5));
+        var page = new SensorsViewModel();
+        page.Update(_session);
+        var groups = page.Rows.Cast<SensorRowViewModel>().Select(r => r.Group).Distinct().ToList();
+        Assert.Equal(["cpu", "gpu"], groups.Select(g => g.ToString()));
+        groups[0].IsExpanded = false;
+
+        page.Search = "c";
+        page.Search = "cpu";
+        Assert.All(groups, g => Assert.True(g.IsExpanded));
+
+        page.Search = "";
+        Assert.Equal([false, true], groups.Select(g => g.IsExpanded));
+    }
+
+    [Fact]
     public void Chart_holds_four_sensors_of_one_measure_with_stable_colors()
     {
         Record([.. Enumerable.Range(0, 5).Select(_ => ("cpu", HardwareKind.Cpu, SensorKind.Load, SensorRole.None, 1.0)),

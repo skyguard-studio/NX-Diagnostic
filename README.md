@@ -45,7 +45,7 @@ Si el programa o la PC se cierran de golpe al leer sensores, el próximo inicio 
 
 ## Estado
 
-Versión 0.9.2, probada en una PC de escritorio con AMD Ryzen 7 2700X, Radeon RX 580 y Windows 11. Incluye el modo administrador, y la instalación, el uso y la desinstalación de PawnIO.
+Versión 0.9.3, probada en una PC de escritorio con AMD Ryzen 7 2700X, Radeon RX 580 y Windows 11. Incluye el modo administrador, y la instalación, el uso y la desinstalación de PawnIO.
 
 Falta probar:
 

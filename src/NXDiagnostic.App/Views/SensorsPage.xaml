@@ -14,6 +14,37 @@
             <Setter Property="VerticalAlignment" Value="Center" />
             <Setter Property="Typography.NumeralAlignment" Value="Tabular" />
         </Style>
+        <ControlTemplate x:Key="GroupHeading" TargetType="ToggleButton">
+            <Border x:Name="Back" Background="Transparent" CornerRadius="6" Padding="8,7" Margin="0,8,0,2">
+                <DockPanel>
+                    <ui:SymbolIcon x:Name="Arrow" Symbol="ChevronRight24" FontSize="14" Margin="0,0,10,0" />
+                    <ContentPresenter VerticalAlignment="Center" />
+                </DockPanel>
+            </Border>
+            <ControlTemplate.Triggers>
+                <Trigger Property="IsChecked" Value="True">
+                    <Setter TargetName="Arrow" Property="Symbol" Value="ChevronDown24" />
+                </Trigger>
+                <Trigger Property="IsMouseOver" Value="True">
+                    <Setter TargetName="Back" Property="Background" Value="{DynamicResource SubtleFillColorSecondaryBrush}" />
+                </Trigger>
+            </ControlTemplate.Triggers>
+        </ControlTemplate>
+        <!-- WPF looks for an Expander with a "HeaderSite" to keep the list virtualized while groups collapse. -->
+        <ControlTemplate x:Key="GroupExpander" TargetType="Expander">
+            <DockPanel>
+                <ToggleButton x:Name="HeaderSite" DockPanel.Dock="Top" Template="{StaticResource GroupHeading}" Cursor="Hand"
+                              IsChecked="{Binding IsExpanded, Mode=TwoWay, RelativeSource={RelativeSource TemplatedParent}}"
+                              AutomationProperties.Name="{Binding Name.Name}"
+                              Content="{TemplateBinding Header}" ContentTemplate="{TemplateBinding HeaderTemplate}" />
+                <ContentPresenter x:Name="ExpandSite" Visibility="Collapsed" />
+            </DockPanel>
+            <ControlTemplate.Triggers>
+                <Trigger Property="IsExpanded" Value="True">
+                    <Setter TargetName="ExpandSite" Property="Visibility" Value="Visible" />
+                </Trigger>
+            </ControlTemplate.Triggers>
+        </ControlTemplate>
     </UserControl.Resources>
     <Grid Margin="20,0,24,16">
         <Grid.RowDefinitions>
@@ -46,11 +77,29 @@
                       VirtualizingPanel.VirtualizationMode="Recycling" VirtualizingPanel.ScrollUnit="Pixel">
                 <DataGrid.GroupStyle>
                     <GroupStyle>
-                        <GroupStyle.HeaderTemplate>
-                            <DataTemplate>
-                                <TextBlock Text="{Binding Items[0].Info.DeviceName}" FontWeight="SemiBold" Margin="8,14,0,6" />
-                            </DataTemplate>
-                        </GroupStyle.HeaderTemplate>
+                        <GroupStyle.ContainerStyle>
+                            <Style TargetType="GroupItem">
+                                <Setter Property="Template">
+                                    <Setter.Value>
+                                        <ControlTemplate TargetType="GroupItem">
+                                            <Expander Template="{StaticResource GroupExpander}" Header="{Binding}"
+                                                      IsExpanded="{Binding Name.IsExpanded, Mode=TwoWay}">
+                                                <Expander.HeaderTemplate>
+                                                    <DataTemplate>
+                                                        <TextBlock>
+                                                            <Run Text="{Binding Name.Name, Mode=OneWay}" FontWeight="SemiBold" />
+                                                            <Run Text="{Binding ItemCount, Mode=OneWay, StringFormat=({0})}"
+                                                                 Foreground="{DynamicResource TextFillColorSecondaryBrush}" />
+                                                        </TextBlock>
+                                                    </DataTemplate>
+                                                </Expander.HeaderTemplate>
+                                                <ItemsPresenter />
+                                            </Expander>
+                                        </ControlTemplate>
+                                    </Setter.Value>
+                                </Setter>
+                            </Style>
+                        </GroupStyle.ContainerStyle>
                     </GroupStyle>
                 </DataGrid.GroupStyle>
                 <DataGrid.Columns>

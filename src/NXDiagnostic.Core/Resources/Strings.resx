@@ -152,6 +152,33 @@ Detalle: {0}</value></data>
   <data name="OfFormat" xml:space="preserve"><value>{0} de {1}</value></data>
   <data name="ReadWriteFormat" xml:space="preserve"><value>Lee {0} · escribe {1}</value></data>
   <data name="UploadFormat" xml:space="preserve"><value>Sube {0}</value></data>
+  <data name="SensorName_Temperature" xml:space="preserve"><value>Temperatura {0}</value></data>
+  <data name="SensorName_Voltage" xml:space="preserve"><value>Voltaje {0}</value></data>
+  <data name="SensorName_Fan" xml:space="preserve"><value>Ventilador {0}</value></data>
+  <data name="SensorName_FanControl" xml:space="preserve"><value>Control del ventilador {0}</value></data>
+  <data name="SensorName_CpuFan" xml:space="preserve"><value>Ventilador del procesador {0}</value></data>
+  <data name="SensorName_CaseFan" xml:space="preserve"><value>Ventilador de gabinete {0}</value></data>
+  <data name="SensorName_System" xml:space="preserve"><value>Sistema {0}</value></data>
+  <data name="SensorName_BiosBattery" xml:space="preserve"><value>Pila del BIOS</value></data>
+  <data name="SensorName_CpuPackage" xml:space="preserve"><value>Procesador completo</value></data>
+  <data name="SensorName_Core" xml:space="preserve"><value>Núcleo {0}</value></data>
+  <data name="SensorName_CoreVid" xml:space="preserve"><value>Núcleo {0}, voltaje pedido</value></data>
+  <data name="SensorName_CoreMargin" xml:space="preserve"><value>Núcleo {0}, margen hasta el límite</value></data>
+  <data name="SensorName_PerformanceCore" xml:space="preserve"><value>Núcleo P {0}</value></data>
+  <data name="SensorName_EfficiencyCore" xml:space="preserve"><value>Núcleo E {0}</value></data>
+  <data name="SensorName_Cores" xml:space="preserve"><value>Núcleos</value></data>
+  <data name="SensorName_CoreMax" xml:space="preserve"><value>Núcleo más alto</value></data>
+  <data name="SensorName_CoreAverage" xml:space="preserve"><value>Promedio de los núcleos</value></data>
+  <data name="SensorName_Bus" xml:space="preserve"><value>Bus</value></data>
+  <data name="SensorName_GpuCore" xml:space="preserve"><value>Núcleo de video</value></data>
+  <data name="SensorName_GpuMemory" xml:space="preserve"><value>Memoria de video</value></data>
+  <data name="SensorName_GpuMemoryUsed" xml:space="preserve"><value>Memoria de video en uso</value></data>
+  <data name="SensorName_GpuMemoryFree" xml:space="preserve"><value>Memoria de video libre</value></data>
+  <data name="SensorName_GpuMemoryTotal" xml:space="preserve"><value>Memoria de video total</value></data>
+  <data name="SensorName_GpuMemoryHot" xml:space="preserve"><value>Memoria de video, punto más caliente</value></data>
+  <data name="SensorName_GpuHotSpot" xml:space="preserve"><value>Punto más caliente</value></data>
+  <data name="SensorName_GpuPackage" xml:space="preserve"><value>Placa completa</value></data>
+  <data name="SensorName_GpuFan" xml:space="preserve"><value>Ventilador de la placa {0}</value></data>
   <data name="LogicalCoreFormat" xml:space="preserve"><value>Núcleo lógico {0}</value></data>
   <data name="CoreThreadFormat" xml:space="preserve"><value>Núcleo {0}, hilo {1}</value></data>
   <data name="Page_Settings" xml:space="preserve"><value>Ajustes</value></data>

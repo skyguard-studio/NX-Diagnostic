@@ -192,7 +192,7 @@ public static class ReportBuilder
     {
         SensorRole.TotalLoad => Strings.Sensor_Usage,
         SensorRole.MainTemperature => Strings.Kind_Temperature,
-        _ when sensor.Kind == SensorKind.Other => sensor.Name,
+        _ when sensor.Kind == SensorKind.Other || sensor.Name.StartsWith(KindName(sensor.Kind), StringComparison.CurrentCultureIgnoreCase) => sensor.Name,
         _ => $"{sensor.Name} ({KindName(sensor.Kind)})",
     };
 

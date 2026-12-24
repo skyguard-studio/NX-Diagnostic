@@ -2,6 +2,7 @@ using System.ComponentModel;
 using System.Diagnostics;
 using System.IO;
 using System.Windows;
+using System.Windows.Interop;
 using System.Windows.Media;
 using System.Windows.Threading;
 using NXDiagnostic.App.Controls;
@@ -54,6 +55,9 @@ public partial class App : Application, IAppHost
             Shutdown();
             return;
         }
+
+        // Drawing on the video card costs about 50 MB of its driver's memory, saves no processor time here, and adds to the load being measured.
+        RenderOptions.ProcessRenderMode = RenderMode.SoftwareOnly;
 
         // The company's look is dark, whatever Windows uses.
         ApplicationThemeManager.Apply(ApplicationTheme.Dark, WindowBackdropType.None, updateAccent: false);
