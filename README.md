@@ -83,4 +83,4 @@ Los componentes de terceros y sus licencias están en [THIRD-PARTY-NOTICES.md](T
 
 ---
 
-Desarrollado por [Skyguard](https://skyguard.com.ar) para NX Computer.
+Creado por [Nicolas Carmona](https://github.com/Naxayy) en [Skyguard](https://skyguard.com.ar), para NX Computer.
