@@ -67,11 +67,10 @@ public class ReportTests
     [Fact]
     public void Contains_the_result_the_sheet_and_what_is_missing()
     {
-        var text = AllText(ReportBuilder.Build(Input(new ReportOptions { Client = "Ana" })));
+        var text = AllText(ReportBuilder.Build(Input()));
 
         Assert.Contains(Strings.Result_Critical, text);
         Assert.Contains("PC-SECRETA", text);
-        Assert.Contains("Ana", text);
         Assert.Contains("41 °C / 44 °C", text);
         Assert.Contains("1234", text);
         Assert.Contains(Strings.SectionTimedOut, text);
@@ -109,18 +108,20 @@ public class ReportTests
     [Fact]
     public void Word_file_is_valid_even_with_odd_characters()
     {
-        var file = WordReportWriter.Write(ReportBuilder.Build(Input(new ReportOptions { Notes = "Uno\u0001\u000B\r\n\r\nDos <b>&\uD800 😀\t.", Client = "A\u0000B" })));
+        var input = Input();
+        InventorySection odd = new(SectionKind.Motherboard, SectionStatus.Ok, [new(null, [new(Strings.Model, "A\u0000\u0001\u000B <b>&\uD800 😀.")])]);
+        var file = WordReportWriter.Write(ReportBuilder.Build(input with { Inventory = [.. input.Inventory, odd] }));
 
         using var document = WordprocessingDocument.Open(new MemoryStream(file), false);
         var errors = new OpenXmlValidator(DocumentFormat.OpenXml.FileFormatVersions.Office2019).Validate(document).Select(e => $"{e.Path?.XPath}: {e.Description}").ToList();
         Assert.True(errors.Count == 0, string.Join('\n', errors));
-        Assert.Contains("Dos <b>& 😀 .", WordText(file));
+        Assert.Contains("<b>& 😀.", WordText(file));
     }
 
     [Fact]
     public void Pdf_opens_and_is_a4()
     {
-        var file = PdfReportWriter.Write(ReportBuilder.Build(Input(new ReportOptions { Notes = "Línea 1\nLínea 2" })));
+        var file = PdfReportWriter.Write(ReportBuilder.Build(Input()));
 
         using var pdf = PdfReader.Open(new MemoryStream(file), PdfDocumentOpenMode.Import);
         Assert.InRange(pdf.PageCount, 1, 4);

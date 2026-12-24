@@ -53,21 +53,17 @@ public sealed class DriverWorkflowTests : IDisposable, IDriverManager, IAppHost
         return Task.CompletedTask;
     }
 
-    Task IAppHost.StopSensorsAsync()
-    {
-        _log.Add("detener");
-        return Task.CompletedTask;
-    }
-
     void IAppHost.Restart(bool asAdministrator, params string[] args) => _log.Add($"reiniciar {(asAdministrator ? "admin" : "igual")} {string.Join(' ', args)}".Trim());
 
-    private DriverWorkflow Workflow(bool elevated = true) => new(this, _settings, this, elevated);
+    void IAppHost.Close() => _log.Add("cerrar");
+
+    private DriverWorkflow Workflow(bool ready = true, bool closeAfter = false) => new(this, _settings, this, ready, closeAfter);
 
     [Fact]
-    public async Task Without_rights_it_only_asks_windows_for_them()
+    public async Task A_copy_that_used_the_sensors_never_touches_the_driver()
     {
-        await Workflow(elevated: false).InstallAsync();
-        await Workflow(elevated: false).RemoveAsync();
+        await Workflow(ready: false).InstallAsync();
+        await Workflow(ready: false).RemoveAsync();
 
         Assert.Equal(["reiniciar admin --install-driver", "reiniciar admin --remove-driver"], _log);
     }
@@ -80,19 +76,23 @@ public sealed class DriverWorkflowTests : IDisposable, IDriverManager, IAppHost
         Status = DriverStatus.Installed;
         await Workflow().RemoveAsync();
 
-        Assert.Equal(["preguntar", "preguntar (compartido)"], _log);
+        Assert.Equal(["preguntar", "reiniciar igual", "preguntar (compartido)", "reiniciar igual"], _log);
     }
 
     [Fact]
     public async Task Installing_is_remembered_and_offered_for_removal_at_close()
     {
         await Workflow().InstallAsync();
-        Assert.Equal(["preguntar", "detener", "instalar", "reiniciar igual"], _log);
+        Assert.Equal(["preguntar", "instalar", "reiniciar igual"], _log);
         Assert.True(_settings.Machine.DriverInstalledHere);
 
         _log.Clear();
-        Assert.True(await Workflow().ConfirmCloseAsync());
-        Assert.Equal(["preguntar", "detener", "quitar"], _log);
+        Assert.False(await Workflow(ready: false).ConfirmCloseAsync());
+        Assert.Equal(["preguntar", "reiniciar admin --remove-driver --close-after"], _log);
+
+        _log.Clear();
+        await Workflow(closeAfter: true).RemoveAsync();
+        Assert.Equal(["preguntar", "quitar", "informar", "cerrar"], _log);
         Assert.False(_settings.Machine.DriverInstalledHere);
     }
 
@@ -113,7 +113,7 @@ public sealed class DriverWorkflowTests : IDisposable, IDriverManager, IAppHost
         NextResult = new DriverResult(DriverOutcome.Failed, 5);
         await Workflow().InstallAsync();
 
-        Assert.Equal(["preguntar", "detener", "instalar", "informar", "reiniciar igual"], _log);
+        Assert.Equal(["preguntar", "instalar", "informar", "reiniciar igual"], _log);
         Assert.False(_settings.Machine.DriverInstalledHere);
     }
 
@@ -137,6 +137,7 @@ public sealed class DriverWorkflowTests : IDisposable, IDriverManager, IAppHost
     public void Launch_options()
     {
         Assert.Equal(new LaunchOptions(SafeMode: true, WaitFor: 42), LaunchOptions.Parse(["--safe-mode", "--wait-for", "42"]));
+        Assert.True(LaunchOptions.Parse(["--remove-driver", "--close-after"]) is { DriverTask: true, CloseAfter: true });
         Assert.Equal(new LaunchOptions(), LaunchOptions.Parse(["--wait-for", "x", "otro"]));
     }
 }

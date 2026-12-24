@@ -192,7 +192,7 @@ Detalle: {0}</value></data>
 
 NX Diagnostic se va a reiniciar al terminar.</value></data>
   <data name="RemoveTitle" xml:space="preserve"><value>Quitar el driver PawnIO</value></data>
-  <data name="RemoveBody" xml:space="preserve"><value>Se va a quitar PawnIO de esta PC. NX Diagnostic va a dejar de mostrar los sensores avanzados y se va a reiniciar.</value></data>
+  <data name="RemoveBody" xml:space="preserve"><value>Se va a quitar PawnIO de esta PC. NX Diagnostic va a dejar de mostrar los sensores avanzados.</value></data>
   <data name="RemoveBodyShared" xml:space="preserve"><value>PawnIO no fue instalado por NX Diagnostic. Otros programas, como FanControl, pueden dejar de funcionar si lo quitás.
 
 ¿Querés quitarlo igual?</value></data>
@@ -247,10 +247,6 @@ NX Diagnostic se va a reiniciar al terminar.</value></data>
   <data name="Column_Data" xml:space="preserve"><value>Dato</value></data>
   <data name="Column_Reason" xml:space="preserve"><value>Motivo</value></data>
   <data name="Report_Title" xml:space="preserve"><value>Informe técnico</value></data>
-  <data name="Report_Client" xml:space="preserve"><value>Cliente</value></data>
-  <data name="Report_Technician" xml:space="preserve"><value>Técnico</value></data>
-  <data name="Report_Order" xml:space="preserve"><value>Orden</value></data>
-  <data name="Report_Notes" xml:space="preserve"><value>Observaciones del técnico</value></data>
   <data name="Report_Result" xml:space="preserve"><value>Resultado</value></data>
   <data name="Report_LimitsNote" xml:space="preserve"><value>Los límites son valores generales. Cada modelo tiene los suyos, definidos por el fabricante.</value></data>
   <data name="Report_Inventory" xml:space="preserve"><value>Ficha técnica</value></data>
@@ -267,7 +263,6 @@ NX Diagnostic se va a reiniciar al terminar.</value></data>
   <data name="Report_PageSeparator" xml:space="preserve"><value> de </value></data>
   <data name="Report_Logo" xml:space="preserve"><value>Logo</value></data>
   <data name="Page_Report" xml:space="preserve"><value>Informe</value></data>
-  <data name="Report_Data" xml:space="preserve"><value>Datos del informe</value></data>
   <data name="Report_Sections" xml:space="preserve"><value>Qué incluir</value></data>
   <data name="Report_PickLogo" xml:space="preserve"><value>Elegir otro logo</value></data>
   <data name="Report_RemoveLogo" xml:space="preserve"><value>Usar el de NX Computer</value></data>

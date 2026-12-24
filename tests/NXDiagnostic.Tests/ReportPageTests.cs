@@ -26,11 +26,10 @@ public sealed class ReportPageTests : IDisposable
     }
 
     [Fact]
-    public async Task Waits_for_the_inventory_and_remembers_the_technician()
+    public async Task Waits_for_the_inventory_and_remembers_the_choice()
     {
         var settings = Settings();
         var page = Page(settings, new Slow());
-        page.Technician = " Ana ";
         page.HidePersonalData = true;
 
         await page.ExportWordCommand.ExecuteAsync(null);
@@ -38,7 +37,7 @@ public sealed class ReportPageTests : IDisposable
         Assert.True(page.IsSaved);
         using var word = DocumentFormat.OpenXml.Packaging.WordprocessingDocument.Open(new MemoryStream(_files.Saved!), false);
         Assert.Contains("Modelo lento", word.MainDocumentPart!.Document!.Body!.InnerText);
-        Assert.Equal(new ReportDefaults("Ana", null, true), Settings().Report);
+        Assert.Equal(new ReportDefaults(null, true), Settings().Report);
     }
 
     [Fact]
@@ -64,7 +63,7 @@ public sealed class ReportPageTests : IDisposable
     public async Task A_logo_that_disappeared_does_not_stop_the_report()
     {
         var settings = Settings();
-        settings.UpdateReport(new ReportDefaults("", @"Z:\no\existe.png"));
+        settings.UpdateReport(new ReportDefaults(@"Z:\no\existe.png"));
         var page = Page(settings);
 
         await page.ExportPdfCommand.ExecuteAsync(null);

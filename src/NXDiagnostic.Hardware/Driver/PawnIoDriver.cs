@@ -2,10 +2,11 @@ using System.ComponentModel;
 using System.Diagnostics;
 using NXDiagnostic.Core.Access;
 using NXDiagnostic.Hardware.Native;
+using NXDiagnostic.Hardware.Wmi;
 
 namespace NXDiagnostic.Hardware.Driver;
 
-public sealed class PawnIoDriver(IRegistryReader registry, Action<string, Exception>? onError = null) : IDriverManager
+public sealed class PawnIoDriver(IRegistryReader registry, IWmiReader wmi, Action<string, Exception>? onError = null) : IDriverManager
 {
     private const string UninstallKey = @"Microsoft\Windows\CurrentVersion\Uninstall\PawnIO";
     private const int Success = 0;
@@ -41,8 +42,17 @@ public sealed class PawnIoDriver(IRegistryReader registry, Action<string, Except
 
         if (!arguments.Contains("-silent", StringComparison.OrdinalIgnoreCase))
             arguments += " -silent";
-        return Result(Run(path, arguments), () => InstalledVersion is null);
+        return AfterRemoval(Result(Run(path, arguments), () => InstalledVersion is null), TimeSpan.FromSeconds(5));
     });
+
+    /// <summary>The uninstaller reports success even when Windows had to leave a driver in use loaded until the next start.</summary>
+    public DriverResult AfterRemoval(DriverResult result, TimeSpan patience) =>
+        result.Outcome == DriverOutcome.Done && !SpinWait.SpinUntil(() => !IsLoaded(), patience)
+            ? new DriverResult(DriverOutcome.RestartRequired, RestartRequired)
+            : result;
+
+    private bool IsLoaded() => wmi.Query(WmiScope.Cim, "Win32_SystemDriver", "Name", "State")
+        .Any(d => d.Text("Name") == "PawnIO" && d.Text("State") != "Stopped");
 
     /// <summary>Separates the program from its arguments in an uninstall command.</summary>
     public static (string Path, string Arguments)? Split(string? command)

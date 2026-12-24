@@ -102,7 +102,7 @@ Un aviso indica el nivel actual, qué falta y el botón para pasar al siguiente.
 2. Una ventana explica qué se instala, quién lo publica y cómo se quita. Nada avanza sin confirmación.
 3. El instalador oficial 2.2.0 va dentro del `.exe`, porque la PC puede no tener Internet. Antes de ejecutarlo se verifican su firma digital y su SHA-256: `1f519a22e47187f70a1379a48ca604981c4fcf694f4e65b734aaa74a9fba3032`.
 4. Se extrae a una carpeta donde solo un administrador puede escribir, se ejecuta y se borra.
-5. NX Diagnostic se reinicia. Es necesario: LibreHardwareMonitor detecta el driver una sola vez por ejecución.
+5. NX Diagnostic se reinicia. Es necesario: LibreHardwareMonitor detecta el driver una sola vez por ejecución y no lo suelta hasta cerrarse. Por eso se instala y se quita desde una copia que nunca leyó sensores.
 
 Si el instalador pide reiniciar Windows, se informa y nunca se reinicia solo. Si PawnIO ya estaba instalado, se usa. Si es anterior a la 2.0, se ofrece actualizarlo.
 
@@ -134,8 +134,8 @@ Los números son ilustrativos.
 - **Resumen:** CPU, GPU, RAM, discos, red, alertas y un gráfico.
 - **Hardware:** equipo, CPU, placa madre, BIOS, RAM por módulo, GPU, monitores, discos y particiones, red, batería si hay, y Windows (versión, TPM, Secure Boot).
 - **Sensores:** tabla por componente con actual, mínimo, máximo y promedio, buscador y gráfico de los sensores elegidos.
-- **Informe:** datos del cliente y del técnico, observaciones, secciones a incluir y exportación.
-- **Ajustes:** intervalo, límites de alertas, permisos, driver y modo seguro. Los datos del técnico y el logo se recuerdan desde Informe.
+- **Informe:** secciones a incluir, logo y exportación. No pide datos del cliente ni del técnico.
+- **Ajustes:** intervalo, límites de alertas, permisos, driver y modo seguro. El logo se recuerda desde Informe.
 
 ## 7. Sesión y estadísticas
 
@@ -191,14 +191,13 @@ Resultado general: **Sin alertas**, **Con advertencias** o **Crítico**. Siempre
 
 PDF y Word salen del mismo contenido, en A4:
 
-1. Encabezado: logo de NX Computer (o el que se elija), título, fecha, cliente, técnico y número de orden.
+1. Encabezado: logo de NX Computer (o el que se elija), título, nombre del equipo y fecha.
 2. Resultado general y alertas.
 3. Ficha técnica por componente.
 4. Resumen de rendimiento: duración, tabla de mínimo, promedio y máximo, y gráficos de temperatura y uso.
 5. Salud de los discos.
-6. Observaciones del técnico.
-7. Datos no disponibles y motivo.
-8. Pie: versión del programa y número de página.
+6. Datos no disponibles y motivo.
+7. Pie: versión del programa y número de página.
 
 - Una casilla oculta números de serie, direcciones MAC, nombre del equipo y usuario. Nunca se incluyen claves de producto.
 - Si la sesión duró menos de 5 minutos, se avisa que el resumen es poco representativo.

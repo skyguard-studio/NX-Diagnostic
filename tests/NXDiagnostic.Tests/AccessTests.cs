@@ -42,20 +42,20 @@ public sealed class AccessTests : IDisposable
     }
 
     [Theory]
-    [InlineData("""{"machines":{"pc":{"driverInstalledHere":true}}}""", true, "")]
-    [InlineData("""{"report":{"technician":"Ana"}}""", false, "Ana")]
-    [InlineData("""{"report":{}}""", false, "")]
-    [InlineData("null", false, "")]
-    public void Settings_from_another_version_are_completed(string json, bool driver, string technician)
+    [InlineData("""{"machines":{"pc":{"driverInstalledHere":true}}}""", true, null)]
+    [InlineData("""{"report":{"technician":"Ana","logoPath":"a.png"}}""", false, "a.png")]
+    [InlineData("""{"report":{}}""", false, null)]
+    [InlineData("null", false, null)]
+    public void Settings_from_another_version_are_completed(string json, bool driver, string? logo)
     {
         File.WriteAllText(SettingsPath, json);
         var store = new SettingsStore(SettingsPath, "pc");
 
         Assert.Equal(driver, store.Machine.DriverInstalledHere);
-        Assert.Equal(technician, store.Report.Technician);
-        store.UpdateReport(new ReportDefaults("Luz"));
+        Assert.Equal(logo, store.Report.LogoPath);
+        store.UpdateReport(new ReportDefaults("b.png"));
         store.UpdateMachine(m => m with { StartingSensors = true });
-        Assert.Equal("Luz", new SettingsStore(SettingsPath, "pc").Report.Technician);
+        Assert.Equal("b.png", new SettingsStore(SettingsPath, "pc").Report.LogoPath);
     }
 
     [Fact]
@@ -81,7 +81,21 @@ public sealed class AccessTests : IDisposable
         if (version is not null)
             system.WithRegistry(@"SOFTWARE\Microsoft\Windows\CurrentVersion\Uninstall\PawnIO", "DisplayVersion", version);
 
-        Assert.Equal(expected, new PawnIoDriver(system).Status);
+        Assert.Equal(expected, new PawnIoDriver(system, system).Status);
+    }
+
+    [Theory]
+    [InlineData("Running", DriverOutcome.RestartRequired)]
+    [InlineData("Stopped", DriverOutcome.Done)]
+    [InlineData(null, DriverOutcome.Done)]
+    public void A_driver_still_loaded_after_removal_needs_a_restart(string? state, DriverOutcome expected)
+    {
+        var system = new FakeSystem();
+        if (state is not null)
+            system.With("Win32_SystemDriver", ("Name", "PawnIO"), ("State", state));
+
+        var result = new PawnIoDriver(system, system).AfterRemoval(new DriverResult(DriverOutcome.Done, 0), TimeSpan.Zero);
+        Assert.Equal(expected, result.Outcome);
     }
 
     [Fact]
@@ -91,7 +105,7 @@ public sealed class AccessTests : IDisposable
             PawnIoDriver.Split("\"C:\\Program Files\\PawnIO\\uninstall.exe\" -uninstall -silent"));
         Assert.Equal((@"C:\Program Files\PawnIO\uninstall.exe", ""), PawnIoDriver.Split(@"C:\Program Files\PawnIO\uninstall.exe"));
         Assert.Null(PawnIoDriver.Split("\"sin cierre"));
-        Assert.Equal(DriverOutcome.Failed, new PawnIoDriver(new FakeSystem()).Uninstall().Outcome);
+        Assert.Equal(DriverOutcome.Failed, new PawnIoDriver(new FakeSystem(), new FakeSystem()).Uninstall().Outcome);
     }
 
     [Fact]

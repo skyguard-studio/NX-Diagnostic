@@ -9,7 +9,7 @@ Herramienta portable de **NX Computer** para diagnóstico técnico en Windows. M
 - **Hardware:** equipo, procesador, placa madre, BIOS, memoria por módulo, video, monitores, discos, red, batería y Windows.
 - **Sensores:** valor actual, mínimo, máximo y promedio de cada uno, con gráficos.
 - **Alertas:** temperaturas, estado y desgaste de discos, memoria y espacio libre. Los límites se pueden cambiar.
-- **Informe:** ficha técnica, resumen de rendimiento, observaciones y datos que no se pudieron leer. Puede ocultar números de serie, direcciones de red y nombre del equipo.
+- **Informe:** ficha técnica, resumen de rendimiento, salud de los discos y datos que no se pudieron leer. Puede ocultar números de serie, direcciones de red y nombre del equipo.
 
 Solo lee: nunca cambia ventiladores, voltajes ni frecuencias. No usa Internet; el enlace del pie abre el navegador si lo pulsás.
 
@@ -45,7 +45,7 @@ Si el programa o la PC se cierran de golpe al leer sensores, el próximo inicio 
 
 ## Estado
 
-Versión 0.9.0, probada en una PC de escritorio con AMD Ryzen 7 2700X, Radeon RX 580 y Windows 11.
+Versión 0.9.1, probada en una PC de escritorio con AMD Ryzen 7 2700X, Radeon RX 580 y Windows 11.
 
 Falta probar:
 

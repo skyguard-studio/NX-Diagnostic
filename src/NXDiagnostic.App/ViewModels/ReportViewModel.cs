@@ -32,7 +32,6 @@ public sealed partial class ReportViewModel : ObservableObject, IPage
         _settings = settings;
         _files = files;
         _onError = onError;
-        Technician = settings.Report.Technician;
         HidePersonalData = settings.Report.HidePersonalData;
         LogoPath = settings.Report.LogoPath;
     }
@@ -40,18 +39,6 @@ public sealed partial class ReportViewModel : ObservableObject, IPage
     public string Title => Strings.Page_Report;
 
     public SymbolRegular Icon => SymbolRegular.DocumentText24;
-
-    [ObservableProperty]
-    public partial string Client { get; set; } = "";
-
-    [ObservableProperty]
-    public partial string Technician { get; set; }
-
-    [ObservableProperty]
-    public partial string OrderNumber { get; set; } = "";
-
-    [ObservableProperty]
-    public partial string Notes { get; set; } = "";
 
     [ObservableProperty]
     public partial bool HidePersonalData { get; set; }
@@ -172,7 +159,7 @@ public sealed partial class ReportViewModel : ObservableObject, IPage
             }
             catch (Exception ex) when (ex is IOException or UnauthorizedAccessException)
             {
-                // Not logged: the path may carry the client's name.
+                // Not logged: the path may carry someone's name.
                 Show(string.Format(Strings.Report_SaveFailedFormat, ex.Message), isError: true);
                 CanRetry = true;
                 return;
@@ -197,10 +184,6 @@ public sealed partial class ReportViewModel : ObservableObject, IPage
     {
         var options = new ReportOptions
         {
-            Client = Client.Trim(),
-            Technician = Technician.Trim(),
-            OrderNumber = OrderNumber.Trim(),
-            Notes = Notes,
             HidePersonalData = HidePersonalData,
             IncludeInventory = IncludeInventory,
             IncludePerformance = IncludePerformance,
@@ -237,7 +220,7 @@ public sealed partial class ReportViewModel : ObservableObject, IPage
         }
     }
 
-    private void Remember() => _settings.UpdateReport(new ReportDefaults(Technician.Trim(), LogoPath, HidePersonalData));
+    private void Remember() => _settings.UpdateReport(new ReportDefaults(LogoPath, HidePersonalData));
 
     private void TryShell(Action<string> action)
     {

@@ -39,26 +39,6 @@
         <StackPanel>
             <Border Padding="20,16" Margin="0,0,0,12" Style="{StaticResource Card}">
                 <StackPanel>
-                    <TextBlock Text="{x:Static s:Strings.Report_Data}" FontSize="16" FontWeight="SemiBold" />
-                    <TextBlock Text="{x:Static s:Strings.Report_Client}" Margin="0,10,0,4" />
-                    <ui:TextBox Text="{Binding Client, UpdateSourceTrigger=PropertyChanged}" MaxLength="120" AutomationProperties.Name="{x:Static s:Strings.Report_Client}" />
-                    <TextBlock Text="{x:Static s:Strings.Report_Technician}" Margin="0,10,0,4" />
-                    <ui:TextBox Text="{Binding Technician, UpdateSourceTrigger=PropertyChanged}" MaxLength="120" AutomationProperties.Name="{x:Static s:Strings.Report_Technician}" />
-                    <TextBlock Text="{x:Static s:Strings.Report_Order}" Margin="0,10,0,4" />
-                    <ui:TextBox Text="{Binding OrderNumber, UpdateSourceTrigger=PropertyChanged}" MaxLength="120" AutomationProperties.Name="{x:Static s:Strings.Report_Order}" />
-                    <TextBlock Text="{x:Static s:Strings.Report_Notes}" Margin="0,10,0,4" />
-                    <ui:TextBox Text="{Binding Notes, UpdateSourceTrigger=PropertyChanged}" MaxLength="4000" AutomationProperties.Name="{x:Static s:Strings.Report_Notes}" AcceptsReturn="True" TextWrapping="Wrap" MinHeight="90" MaxHeight="220" VerticalScrollBarVisibility="Auto" />
-                    <DockPanel Margin="0,14,0,0">
-                        <ui:Button Content="{x:Static s:Strings.Report_PickLogo}" Command="{Binding PickLogoCommand}" Icon="{ui:SymbolIcon Image24}" />
-                        <ui:Button Content="{x:Static s:Strings.Report_RemoveLogo}" Command="{Binding RemoveLogoCommand}" Margin="8,0,0,0"
-                                   Visibility="{Binding HasLogo, Converter={StaticResource BoolToVisibility}}" />
-                        <TextBlock Text="{Binding LogoName}" Margin="12,0,0,0" VerticalAlignment="Center" TextTrimming="CharacterEllipsis"
-                                   Foreground="{DynamicResource TextFillColorSecondaryBrush}" />
-                    </DockPanel>
-                </StackPanel>
-            </Border>
-            <Border Padding="20,16" Margin="0,0,0,12" Style="{StaticResource Card}">
-                <StackPanel>
                     <TextBlock Text="{x:Static s:Strings.Report_Sections}" FontSize="16" FontWeight="SemiBold" />
                     <CheckBox Content="{x:Static s:Strings.Report_Inventory}" IsChecked="{Binding IncludeInventory}" />
                     <CheckBox Content="{x:Static s:Strings.Report_Performance}" IsChecked="{Binding IncludePerformance}" />
@@ -66,6 +46,18 @@
                     <CheckBox Content="{x:Static s:Strings.Report_AllSensorsHint}" IsChecked="{Binding IncludeAllSensors}" />
                     <Separator Margin="0,8" />
                     <CheckBox Content="{x:Static s:Strings.Report_Hide}" IsChecked="{Binding HidePersonalData}" />
+                </StackPanel>
+            </Border>
+            <Border Padding="20,16" Margin="0,0,0,12" Style="{StaticResource Card}">
+                <StackPanel>
+                    <TextBlock Text="{x:Static s:Strings.Report_Logo}" FontSize="16" FontWeight="SemiBold" />
+                    <DockPanel Margin="0,14,0,0">
+                        <ui:Button Content="{x:Static s:Strings.Report_PickLogo}" Command="{Binding PickLogoCommand}" Icon="{ui:SymbolIcon Image24}" />
+                        <ui:Button Content="{x:Static s:Strings.Report_RemoveLogo}" Command="{Binding RemoveLogoCommand}" Margin="8,0,0,0"
+                                   Visibility="{Binding HasLogo, Converter={StaticResource BoolToVisibility}}" />
+                        <TextBlock Text="{Binding LogoName}" Margin="12,0,0,0" VerticalAlignment="Center" TextTrimming="CharacterEllipsis"
+                                   Foreground="{DynamicResource TextFillColorSecondaryBrush}" />
+                    </DockPanel>
                 </StackPanel>
             </Border>
         </StackPanel>

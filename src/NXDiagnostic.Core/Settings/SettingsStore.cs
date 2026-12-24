@@ -8,8 +8,8 @@ namespace NXDiagnostic.Core.Settings;
 /// <param name="DriverInstalledHere">This program, and not another, installed the driver on this PC.</param>
 public sealed record MachineState(bool StartingSensors = false, bool DriverInstalledHere = false);
 
-/// <summary>What does not change from one client to the next.</summary>
-public sealed record ReportDefaults(string Technician = "", string? LogoPath = null, bool HidePersonalData = false);
+/// <summary>What does not change from one report to the next.</summary>
+public sealed record ReportDefaults(string? LogoPath = null, bool HidePersonalData = false);
 
 public sealed record Preferences
 {

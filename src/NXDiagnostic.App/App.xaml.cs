@@ -16,6 +16,7 @@ using NXDiagnostic.Core.Settings;
 using NXDiagnostic.Hardware;
 using NXDiagnostic.Hardware.Driver;
 using NXDiagnostic.Hardware.Native;
+using NXDiagnostic.Hardware.Wmi;
 using Wpf.Ui.Appearance;
 using Wpf.Ui.Controls;
 using MessageBox = System.Windows.MessageBox;
@@ -63,10 +64,14 @@ public partial class App : Application, IAppHost
         {
             Resources[key] = Brushes.White;
         }
-        var window = CreateWindow(options);
+        var elevated = Environment.IsPrivilegedProcess;
+        // The sensor library keeps the driver open until its process ends, and a driver in use cannot be removed cleanly.
+        var driverTask = elevated && options.DriverTask;
+        var window = CreateWindow(options, elevated, driverTask);
         window.Show();
         _storage!.Start();
-        _monitor!.Start();
+        if (!driverTask)
+            _monitor!.Start();
     }
 
     protected override void OnExit(ExitEventArgs e)
@@ -84,7 +89,7 @@ public partial class App : Application, IAppHost
         base.OnExit(e);
     }
 
-    private MainWindow CreateWindow(LaunchOptions options)
+    private MainWindow CreateWindow(LaunchOptions options, bool elevated, bool driverTask)
     {
         void Log(string what, Exception ex) => _log.Error(what, ex);
 
@@ -92,7 +97,7 @@ public partial class App : Application, IAppHost
         var settings = new SettingsStore(
             Path.Combine(AppContext.BaseDirectory, "NXDiagnostic.config.json"), MachineIdentity.Get(registry), Log);
         var guard = new StartupGuard(settings);
-        var safeMode = options.SafeMode || (guard.PreviousStartFailed && MessageBox.Show(
+        var safeMode = options.SafeMode || (!driverTask && guard.PreviousStartFailed && MessageBox.Show(
             Strings.SafeModeQuestion, Brand.Program, MessageBoxButton.YesNo, MessageBoxImage.Warning) == MessageBoxResult.Yes);
 
         var session = new SensorSession(TimeProvider.System);
@@ -101,16 +106,15 @@ public partial class App : Application, IAppHost
             TimeSpan.FromSeconds(settings.Preferences.IntervalSeconds), TimeProvider.System, Log);
 
         // In safe mode the mark stays: only a good normal start proves the problem is gone.
-        if (!safeMode)
+        if (!safeMode && !driverTask)
         {
             _guard = guard;
             guard.Begin();
             WatchForStableStart(_monitor, guard);
         }
 
-        var driver = new PawnIoDriver(registry, Log);
-        var elevated = Environment.IsPrivilegedProcess;
-        var page = new SettingsViewModel(driver, new DriverWorkflow(driver, settings, this, elevated), this, elevated, safeMode,
+        var driver = new PawnIoDriver(registry, new WmiReader(), Log);
+        var page = new SettingsViewModel(driver, new DriverWorkflow(driver, settings, this, driverTask, options.CloseAfter), this, elevated, safeMode,
             new PreferencesViewModel(settings, interval => _monitor.Interval = interval));
         var hardware = new HardwareViewModel(new InventoryCollector(
             InventoryProviders.CreateDefault(Log), SectionTimeout, (kind, ex) => Log(kind.ToString(), ex)));
@@ -206,8 +210,6 @@ public partial class App : Application, IAppHost
         MaxWidth = 560,
     }.ShowDialogAsync();
 
-    public Task StopSensorsAsync() => Task.Run(() => _monitor?.Dispose());
-
     public void Restart(bool asAdministrator, params string[] args)
     {
         var start = new ProcessStartInfo(Environment.ProcessPath!)
@@ -230,8 +232,10 @@ public partial class App : Application, IAppHost
             return;
         }
 
-        ((MainWindow)MainWindow).CloseNow();
+        Close();
     }
+
+    public void Close() => ((MainWindow)MainWindow).CloseNow();
 
     private void OnUnhandledException(object sender, DispatcherUnhandledExceptionEventArgs e)
     {

@@ -4,17 +4,9 @@ using NXDiagnostic.Core.Sensors;
 
 namespace NXDiagnostic.Core.Reports;
 
-/// <summary>What the technician fills in or chooses.</summary>
+/// <summary>What the technician chooses.</summary>
 public sealed record ReportOptions
 {
-    public string Client { get; init; } = "";
-
-    public string Technician { get; init; } = "";
-
-    public string OrderNumber { get; init; } = "";
-
-    public string Notes { get; init; } = "";
-
     public bool HidePersonalData { get; init; }
 
     public bool IncludeInventory { get; init; } = true;

@@ -9,9 +9,9 @@ public interface IAppHost
 
     Task InformAsync(string title, string body);
 
-    /// <summary>Closes the sensors for good: only a restart brings them back.</summary>
-    Task StopSensorsAsync();
-
     /// <summary>Opens a new copy and closes this one. Does nothing if the user refuses administrator rights.</summary>
     void Restart(bool asAdministrator, params string[] args);
+
+    /// <summary>Closes without asking.</summary>
+    void Close();
 }

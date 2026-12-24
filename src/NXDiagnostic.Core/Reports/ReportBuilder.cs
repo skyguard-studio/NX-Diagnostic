@@ -28,26 +28,12 @@ public static class ReportBuilder
             Disks(blocks, input);
         if (options.IncludeAllSensors)
             AllSensors(blocks, input.Sensors);
-        if (!string.IsNullOrWhiteSpace(options.Notes))
-        {
-            blocks.Add(new HeadingBlock(Strings.Report_Notes, 1));
-            blocks.AddRange(options.Notes.ReplaceLineEndings("\n").Split('\n', StringSplitOptions.RemoveEmptyEntries | StringSplitOptions.TrimEntries)
-                .Select(line => new ParagraphBlock(line)));
-        }
-
         Missing(blocks, input);
 
-        ReportField[] header =
-        [
-            new(Strings.Report_Client, options.Client),
-            new(Strings.Report_Technician, options.Technician),
-            new(Strings.Report_Order, options.OrderNumber),
-            new(Strings.Date, Format.DateAndTime(input.Created)!),
-        ];
         return Clean(new ReportContent(
             Strings.Report_Title,
             options.HidePersonalData ? "" : ComputerName(input.Inventory) ?? "",
-            [.. header.Where(f => !string.IsNullOrWhiteSpace(f.Value))],
+            [new(Strings.Date, Format.DateAndTime(input.Created)!)],
             input.Logo,
             blocks,
             string.Format(Strings.Report_FooterFormat, input.Version)));

@@ -16,6 +16,6 @@ public interface IDriverManager
 
     DriverResult Install();
 
-    /// <summary>The driver cannot be removed while in use: stop the sensors first.</summary>
+    /// <summary>The driver cannot be removed while in use: call it from a process that never opened the sensors.</summary>
     DriverResult Uninstall();
 }
