@@ -1,0 +1,315 @@
+<?xml version="1.0" encoding="utf-8"?>
+<root>
+  <resheader name="resmimetype"><value>text/microsoft-resx</value></resheader>
+  <resheader name="version"><value>2.0</value></resheader>
+  <resheader name="reader"><value>System.Resources.ResXResourceReader, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value></resheader>
+  <resheader name="writer"><value>System.Resources.ResXResourceWriter, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value></resheader>
+  <data name="NotAvailable" xml:space="preserve"><value>No disponible</value></data>
+  <data name="Yes" xml:space="preserve"><value>Sí</value></data>
+  <data name="No" xml:space="preserve"><value>No</value></data>
+  <data name="Refresh" xml:space="preserve"><value>Actualizar</value></data>
+  <data name="Loading" xml:space="preserve"><value>Leyendo el hardware…</value></data>
+  <data name="SectionFailed" xml:space="preserve"><value>No se pudo leer esta sección. El detalle quedó en el registro.</value></data>
+  <data name="SectionTimedOut" xml:space="preserve"><value>Windows no respondió a tiempo. Probá actualizar más tarde.</value></data>
+  <data name="NothingDetected" xml:space="preserve"><value>No se detectó ningún componente.</value></data>
+  <data name="NoBattery" xml:space="preserve"><value>Este equipo no tiene batería.</value></data>
+  <data name="ReadOnlyNotice" xml:space="preserve"><value>Solo lee el hardware: nunca cambia su configuración.</value></data>
+  <data name="Section_System" xml:space="preserve"><value>Equipo</value></data>
+  <data name="Section_Cpu" xml:space="preserve"><value>Procesador</value></data>
+  <data name="Section_Motherboard" xml:space="preserve"><value>Placa madre y BIOS</value></data>
+  <data name="Section_Memory" xml:space="preserve"><value>Memoria RAM</value></data>
+  <data name="Section_Gpu" xml:space="preserve"><value>Placa de video</value></data>
+  <data name="Section_Monitors" xml:space="preserve"><value>Monitores</value></data>
+  <data name="Section_Disks" xml:space="preserve"><value>Discos</value></data>
+  <data name="Section_Network" xml:space="preserve"><value>Red</value></data>
+  <data name="Section_Battery" xml:space="preserve"><value>Batería</value></data>
+  <data name="Section_Windows" xml:space="preserve"><value>Windows</value></data>
+  <data name="Manufacturer" xml:space="preserve"><value>Fabricante</value></data>
+  <data name="Model" xml:space="preserve"><value>Modelo</value></data>
+  <data name="Family" xml:space="preserve"><value>Familia</value></data>
+  <data name="ChassisType" xml:space="preserve"><value>Tipo de gabinete</value></data>
+  <data name="ComputerName" xml:space="preserve"><value>Nombre del equipo</value></data>
+  <data name="SerialNumber" xml:space="preserve"><value>Número de serie</value></data>
+  <data name="Cores" xml:space="preserve"><value>Núcleos</value></data>
+  <data name="Threads" xml:space="preserve"><value>Hilos</value></data>
+  <data name="BaseClock" xml:space="preserve"><value>Frecuencia base</value></data>
+  <data name="CacheL2" xml:space="preserve"><value>Caché L2</value></data>
+  <data name="CacheL3" xml:space="preserve"><value>Caché L3</value></data>
+  <data name="Socket" xml:space="preserve"><value>Zócalo</value></data>
+  <data name="Virtualization" xml:space="preserve"><value>Virtualización activada</value></data>
+  <data name="Motherboard" xml:space="preserve"><value>Placa madre</value></data>
+  <data name="Version" xml:space="preserve"><value>Versión</value></data>
+  <data name="Date" xml:space="preserve"><value>Fecha</value></data>
+  <data name="TotalInstalled" xml:space="preserve"><value>Total instalado</value></data>
+  <data name="SlotsUsed" xml:space="preserve"><value>Ranuras ocupadas</value></data>
+  <data name="SlotsUsedFormat" xml:space="preserve"><value>{0} de {1}</value></data>
+  <data name="MaxCapacity" xml:space="preserve"><value>Máximo admitido</value></data>
+  <data name="ModuleFormat" xml:space="preserve"><value>Módulo {0}</value></data>
+  <data name="Capacity" xml:space="preserve"><value>Capacidad</value></data>
+  <data name="Type" xml:space="preserve"><value>Tipo</value></data>
+  <data name="Format" xml:space="preserve"><value>Formato</value></data>
+  <data name="CurrentSpeed" xml:space="preserve"><value>Velocidad actual</value></data>
+  <data name="RatedSpeed" xml:space="preserve"><value>Velocidad informada por el módulo</value></data>
+  <data name="PartNumber" xml:space="preserve"><value>Número de parte</value></data>
+  <data name="VideoMemory" xml:space="preserve"><value>Memoria de video</value></data>
+  <data name="DriverVersion" xml:space="preserve"><value>Versión del controlador</value></data>
+  <data name="DriverDate" xml:space="preserve"><value>Fecha del controlador</value></data>
+  <data name="CurrentMode" xml:space="preserve"><value>Modo actual</value></data>
+  <data name="UnknownMonitor" xml:space="preserve"><value>Monitor sin nombre</value></data>
+  <data name="ManufacturerCode" xml:space="preserve"><value>Código del fabricante</value></data>
+  <data name="ManufactureYear" xml:space="preserve"><value>Año de fabricación</value></data>
+  <data name="ApproximateSize" xml:space="preserve"><value>Tamaño aproximado</value></data>
+  <data name="Connection" xml:space="preserve"><value>Conexión</value></data>
+  <data name="Firmware" xml:space="preserve"><value>Firmware</value></data>
+  <data name="HealthPerWindows" xml:space="preserve"><value>Estado según Windows</value></data>
+  <data name="HealthHealthy" xml:space="preserve"><value>Correcto</value></data>
+  <data name="HealthWarning" xml:space="preserve"><value>Advertencia</value></data>
+  <data name="HealthUnhealthy" xml:space="preserve"><value>Con fallas</value></data>
+  <data name="DiskHdd" xml:space="preserve"><value>Disco mecánico (HDD)</value></data>
+  <data name="DiskSsd" xml:space="preserve"><value>SSD</value></data>
+  <data name="Volumes" xml:space="preserve"><value>Volúmenes</value></data>
+  <data name="FileSystem" xml:space="preserve"><value>Sistema de archivos</value></data>
+  <data name="VolumeFormat" xml:space="preserve"><value>{0} libres de {1} ({2})</value></data>
+  <data name="Status" xml:space="preserve"><value>Estado</value></data>
+  <data name="Connected" xml:space="preserve"><value>Conectado</value></data>
+  <data name="Disconnected" xml:space="preserve"><value>Desconectado</value></data>
+  <data name="LinkSpeed" xml:space="preserve"><value>Velocidad de enlace</value></data>
+  <data name="MacAddress" xml:space="preserve"><value>Dirección MAC</value></data>
+  <data name="IpAddresses" xml:space="preserve"><value>Direcciones IP</value></data>
+  <data name="Charge" xml:space="preserve"><value>Carga</value></data>
+  <data name="DesignCapacity" xml:space="preserve"><value>Capacidad de diseño</value></data>
+  <data name="FullChargeCapacity" xml:space="preserve"><value>Capacidad actual con carga completa</value></data>
+  <data name="RemainingCapacity" xml:space="preserve"><value>Capacidad conservada</value></data>
+  <data name="Edition" xml:space="preserve"><value>Edición</value></data>
+  <data name="Build" xml:space="preserve"><value>Compilación</value></data>
+  <data name="Architecture" xml:space="preserve"><value>Arquitectura</value></data>
+  <data name="InstallDate" xml:space="preserve"><value>Fecha de instalación</value></data>
+  <data name="LastBoot" xml:space="preserve"><value>Último inicio</value></data>
+  <data name="SecureBoot" xml:space="preserve"><value>Arranque seguro</value></data>
+  <data name="Tpm" xml:space="preserve"><value>TPM</value></data>
+  <data name="TpmNotFound" xml:space="preserve"><value>No detectado</value></data>
+  <data name="Chassis_Desktop" xml:space="preserve"><value>Escritorio</value></data>
+  <data name="Chassis_Laptop" xml:space="preserve"><value>Portátil</value></data>
+  <data name="Chassis_AllInOne" xml:space="preserve"><value>Todo en uno</value></data>
+  <data name="Chassis_Tablet" xml:space="preserve"><value>Tableta o convertible</value></data>
+  <data name="Chassis_Mini" xml:space="preserve"><value>Mini PC</value></data>
+  <data name="Chassis_Server" xml:space="preserve"><value>Servidor</value></data>
+  <data name="UnexpectedError" xml:space="preserve"><value>NX Diagnostic encontró un error y se va a cerrar. No se modificó nada en este equipo.
+
+Detalle: {0}</value></data>
+  <data name="Page_Summary" xml:space="preserve"><value>Resumen</value></data>
+  <data name="Page_Hardware" xml:space="preserve"><value>Hardware</value></data>
+  <data name="Page_Sensors" xml:space="preserve"><value>Sensores</value></data>
+  <data name="Sensor_Total" xml:space="preserve"><value>Total</value></data>
+  <data name="Sensor_Highest" xml:space="preserve"><value>Hilo más cargado</value></data>
+  <data name="Sensor_MemoryInUse" xml:space="preserve"><value>En uso</value></data>
+  <data name="Sensor_MemoryAvailable" xml:space="preserve"><value>Disponible</value></data>
+  <data name="Sensor_Usage" xml:space="preserve"><value>Uso</value></data>
+  <data name="Sensor_UsedSpace" xml:space="preserve"><value>Espacio usado</value></data>
+  <data name="Sensor_Activity" xml:space="preserve"><value>Actividad</value></data>
+  <data name="Sensor_Read" xml:space="preserve"><value>Lectura</value></data>
+  <data name="Sensor_Write" xml:space="preserve"><value>Escritura</value></data>
+  <data name="Sensor_Download" xml:space="preserve"><value>Bajada</value></data>
+  <data name="Sensor_Upload" xml:space="preserve"><value>Subida</value></data>
+  <data name="VirtualMemory" xml:space="preserve"><value>Memoria virtual</value></data>
+  <data name="DiskFormat" xml:space="preserve"><value>Disco {0}</value></data>
+  <data name="DiskWithModelFormat" xml:space="preserve"><value>{0} (disco {1})</value></data>
+  <data name="Kind_Temperature" xml:space="preserve"><value>Temperatura</value></data>
+  <data name="Kind_Load" xml:space="preserve"><value>Uso</value></data>
+  <data name="Kind_Clock" xml:space="preserve"><value>Frecuencia</value></data>
+  <data name="Kind_Voltage" xml:space="preserve"><value>Voltaje</value></data>
+  <data name="Kind_Current" xml:space="preserve"><value>Corriente</value></data>
+  <data name="Kind_Power" xml:space="preserve"><value>Potencia</value></data>
+  <data name="Kind_Fan" xml:space="preserve"><value>Ventilador</value></data>
+  <data name="Kind_Control" xml:space="preserve"><value>Control del ventilador</value></data>
+  <data name="Kind_Data" xml:space="preserve"><value>Datos</value></data>
+  <data name="Kind_Throughput" xml:space="preserve"><value>Velocidad</value></data>
+  <data name="Kind_Level" xml:space="preserve"><value>Nivel</value></data>
+  <data name="Kind_Energy" xml:space="preserve"><value>Energía</value></data>
+  <data name="Kind_Other" xml:space="preserve"><value>Otro</value></data>
+  <data name="Column_Sensor" xml:space="preserve"><value>Sensor</value></data>
+  <data name="Column_Kind" xml:space="preserve"><value>Medida</value></data>
+  <data name="Column_Current" xml:space="preserve"><value>Actual</value></data>
+  <data name="Column_Min" xml:space="preserve"><value>Mínimo</value></data>
+  <data name="Column_Average" xml:space="preserve"><value>Promedio</value></data>
+  <data name="Column_Max" xml:space="preserve"><value>Máximo</value></data>
+  <data name="Column_Chart" xml:space="preserve"><value>Gráfico</value></data>
+  <data name="Search" xml:space="preserve"><value>Buscar sensor o componente</value></data>
+  <data name="ChartHint" xml:space="preserve"><value>Marcá hasta 4 sensores de la misma medida para compararlos en el gráfico.</value></data>
+  <data name="ChartEmpty" xml:space="preserve"><value>Todavía no hay datos para mostrar.</value></data>
+  <data name="Window10Minutes" xml:space="preserve"><value>10 minutos</value></data>
+  <data name="Window1Hour" xml:space="preserve"><value>1 hora</value></data>
+  <data name="WindowAll" xml:space="preserve"><value>Toda la sesión</value></data>
+  <data name="ChartLoad" xml:space="preserve"><value>Uso</value></data>
+  <data name="ChartTemperature" xml:space="preserve"><value>Temperatura</value></data>
+  <data name="Last10Minutes" xml:space="preserve"><value>Últimos 10 minutos</value></data>
+  <data name="Now" xml:space="preserve"><value>ahora</value></data>
+  <data name="SensorsStarting" xml:space="preserve"><value>Iniciando sensores…</value></data>
+  <data name="SensorsStalled" xml:space="preserve"><value>Un sensor no responde hace más de 10 segundos. Se sigue esperando, sin insistir.</value></data>
+  <data name="SessionFormat" xml:space="preserve"><value>Sesión {0}</value></data>
+  <data name="ResetSession" xml:space="preserve"><value>Reiniciar estadísticas</value></data>
+  <data name="SelfUsageFormat" xml:space="preserve"><value>Este programa: {0} de CPU · {1} de memoria</value></data>
+  <data name="OfFormat" xml:space="preserve"><value>{0} de {1}</value></data>
+  <data name="ReadWriteFormat" xml:space="preserve"><value>Lee {0} · escribe {1}</value></data>
+  <data name="UploadFormat" xml:space="preserve"><value>Sube {0}</value></data>
+  <data name="LogicalCoreFormat" xml:space="preserve"><value>Núcleo lógico {0}</value></data>
+  <data name="CoreThreadFormat" xml:space="preserve"><value>Núcleo {0}, hilo {1}</value></data>
+  <data name="Page_Settings" xml:space="preserve"><value>Ajustes</value></data>
+  <data name="AlreadyRunning" xml:space="preserve"><value>NX Diagnostic ya está abierto en esta PC. Usar dos copias a la vez podría interferir con la lectura de los sensores.</value></data>
+  <data name="SafeModeQuestion" xml:space="preserve"><value>En un inicio anterior, NX Diagnostic o la PC se cerraron de golpe mientras se leían los sensores.
+
+¿Querés abrir en modo seguro, sin sensores avanzados?</value></data>
+  <data name="Advice_SafeMode" xml:space="preserve"><value>Modo seguro: solo se muestran los datos que ofrece Windows.</value></data>
+  <data name="Advice_EnableDriver" xml:space="preserve"><value>Faltan la temperatura del procesador y los sensores de la placa madre. Windows no los ofrece sin un driver.</value></data>
+  <data name="Advice_UpdateDriver" xml:space="preserve"><value>El driver PawnIO instalado es muy antiguo y no sirve para leer los sensores.</value></data>
+  <data name="Advice_RunAsAdministrator" xml:space="preserve"><value>El driver PawnIO está instalado, pero solo se puede usar como administrador.</value></data>
+  <data name="Advice_DriverWithoutData" xml:space="preserve"><value>El driver PawnIO está instalado, pero no se obtuvo la temperatura del procesador. Puede que este modelo no sea compatible.</value></data>
+  <data name="Action_SafeMode" xml:space="preserve"><value>Salir del modo seguro</value></data>
+  <data name="Action_EnableDriver" xml:space="preserve"><value>Habilitar sensores avanzados</value></data>
+  <data name="Action_UpdateDriver" xml:space="preserve"><value>Actualizar el driver</value></data>
+  <data name="Action_RunAsAdministrator" xml:space="preserve"><value>Reiniciar como administrador</value></data>
+  <data name="AccessTitle" xml:space="preserve"><value>Permisos</value></data>
+  <data name="AccessNormal" xml:space="preserve"><value>Abierto con permisos normales. No se puede leer la temperatura ni el desgaste de los discos.</value></data>
+  <data name="AccessAdministrator" xml:space="preserve"><value>Abierto como administrador.</value></data>
+  <data name="DriverTitle" xml:space="preserve"><value>Driver PawnIO</value></data>
+  <data name="DriverDescription" xml:space="preserve"><value>Es un driver firmado y de código abierto, hecho por namazso. Permite leer la temperatura, el voltaje y los ventiladores del procesador y la placa madre. NX Diagnostic lo usa solo para leer.</value></data>
+  <data name="DriverNotInstalled" xml:space="preserve"><value>No está instalado.</value></data>
+  <data name="DriverInstalledFormat" xml:space="preserve"><value>Instalada la versión {0}.</value></data>
+  <data name="DriverOutdatedFormat" xml:space="preserve"><value>Instalada la versión {0}, demasiado antigua para usarse.</value></data>
+  <data name="DriverInstall" xml:space="preserve"><value>Instalar</value></data>
+  <data name="DriverUpdate" xml:space="preserve"><value>Actualizar</value></data>
+  <data name="DriverRemove" xml:space="preserve"><value>Quitar</value></data>
+  <data name="DriverWorking" xml:space="preserve"><value>Trabajando con el driver. No cierres el programa…</value></data>
+  <data name="SafeModeTitle" xml:space="preserve"><value>Modo seguro</value></data>
+  <data name="SafeModeDescription" xml:space="preserve"><value>Abre sin sensores avanzados. Sirve si el programa o la PC fallan al leerlos.</value></data>
+  <data name="SafeModeEnter" xml:space="preserve"><value>Reabrir en modo seguro</value></data>
+  <data name="InstallTitle" xml:space="preserve"><value>Instalar el driver PawnIO</value></data>
+  <data name="InstallBody" xml:space="preserve"><value>Se va a instalar PawnIO {0} en esta PC. Es un driver: funciona dentro de Windows, con acceso al hardware.
+
+• Queda disponible para otros programas que se abran como administrador.
+• Podés quitarlo desde Ajustes, o desde las aplicaciones instaladas de Windows.
+• Algunos juegos con sistema antitrampas pueden rechazarlo.
+
+NX Diagnostic se va a reiniciar al terminar.</value></data>
+  <data name="RemoveTitle" xml:space="preserve"><value>Quitar el driver PawnIO</value></data>
+  <data name="RemoveBody" xml:space="preserve"><value>Se va a quitar PawnIO de esta PC. NX Diagnostic va a dejar de mostrar los sensores avanzados y se va a reiniciar.</value></data>
+  <data name="RemoveBodyShared" xml:space="preserve"><value>PawnIO no fue instalado por NX Diagnostic. Otros programas, como FanControl, pueden dejar de funcionar si lo quitás.
+
+¿Querés quitarlo igual?</value></data>
+  <data name="CloseTitle" xml:space="preserve"><value>¿Quitar el driver antes de cerrar?</value></data>
+  <data name="CloseBody" xml:space="preserve"><value>NX Diagnostic instaló el driver PawnIO en esta PC. Si ya no lo necesitás, conviene quitarlo.</value></data>
+  <data name="CloseRemove" xml:space="preserve"><value>Quitar y cerrar</value></data>
+  <data name="CloseKeep" xml:space="preserve"><value>Dejarlo instalado</value></data>
+  <data name="Cancel" xml:space="preserve"><value>Cancelar</value></data>
+  <data name="Accept" xml:space="preserve"><value>Aceptar</value></data>
+  <data name="DriverFailedFormat" xml:space="preserve"><value>No se pudo completar la operación con PawnIO (código {0}). El detalle quedó en el registro.</value></data>
+  <data name="DriverRestartWindows" xml:space="preserve"><value>Para terminar hay que reiniciar Windows. Hacelo cuando te quede cómodo: NX Diagnostic no lo reinicia.</value></data>
+  <data name="DriverRemoved" xml:space="preserve"><value>PawnIO se quitó de esta PC.</value></data>
+  <data name="Reason_WindowsDidNotAnswer" xml:space="preserve"><value>Windows no devolvió el dato.</value></data>
+  <data name="Reason_SafeMode" xml:space="preserve"><value>No se lee en modo seguro.</value></data>
+  <data name="Reason_NeedsDriver" xml:space="preserve"><value>Requiere el driver PawnIO.</value></data>
+  <data name="Reason_NeedsAdministrator" xml:space="preserve"><value>Requiere abrir el programa como administrador.</value></data>
+  <data name="Reason_NotReported" xml:space="preserve"><value>El equipo no lo informa.</value></data>
+  <data name="Reason_NeedsFiveMinutes" xml:space="preserve"><value>Hacen falta 5 minutos de medición.</value></data>
+  <data name="Reason_FewReadings" xml:space="preserve"><value>Todavía no hay lecturas suficientes.</value></data>
+  <data name="Reason_UnknownDiskType" xml:space="preserve"><value>No se pudo identificar el tipo de disco.</value></data>
+  <data name="SubjectFormat" xml:space="preserve"><value>{0}: {1}</value></data>
+  <data name="Wear" xml:space="preserve"><value>Desgaste</value></data>
+  <data name="Sectors" xml:space="preserve"><value>Sectores dañados</value></data>
+  <data name="SystemVolume" xml:space="preserve"><value>Disco de Windows: espacio libre</value></data>
+  <data name="VolumeNameFormat" xml:space="preserve"><value>Volumen {0}</value></data>
+  <data name="Alert_MemoryFormat" xml:space="preserve"><value>Llegó a usarse un {0} en promedio durante 5 minutos (límite: {1}).</value></data>
+  <data name="Alert_TemperatureFormat" xml:space="preserve"><value>Llegó a {0} en 3 lecturas seguidas (límite: {1}). Última lectura: {2}.</value></data>
+  <data name="Alert_DiskUnhealthy" xml:space="preserve"><value>Windows informa que el disco tiene fallas. Conviene respaldar los datos cuanto antes.</value></data>
+  <data name="Alert_DiskWarning" xml:space="preserve"><value>Windows informa una advertencia sobre el estado del disco.</value></data>
+  <data name="Alert_WearFormat" xml:space="preserve"><value>Ya se usó el {0} de la vida útil que declara el fabricante.</value></data>
+  <data name="Alert_ReallocatedFormat" xml:space="preserve"><value>Tiene {0} sectores reasignados.</value></data>
+  <data name="Alert_PendingFormat" xml:space="preserve"><value>Tiene {0} sectores pendientes de reasignar.</value></data>
+  <data name="Alert_FreeSpaceFormat" xml:space="preserve"><value>Quedan {0} libres ({1}).</value></data>
+  <data name="Sensor_LifeRemaining" xml:space="preserve"><value>Vida útil restante</value></data>
+  <data name="Sensor_PowerOnHours" xml:space="preserve"><value>Horas encendido</value></data>
+  <data name="Sensor_PowerOnCount" xml:space="preserve"><value>Veces encendido</value></data>
+  <data name="Sensor_DataWritten" xml:space="preserve"><value>Datos escritos</value></data>
+  <data name="Sensor_DataRead" xml:space="preserve"><value>Datos leídos</value></data>
+  <data name="Sensor_Reallocated" xml:space="preserve"><value>Sectores reasignados</value></data>
+  <data name="Sensor_Pending" xml:space="preserve"><value>Sectores pendientes</value></data>
+  <data name="Result_None" xml:space="preserve"><value>Sin alertas</value></data>
+  <data name="Result_Warning" xml:space="preserve"><value>Con advertencias</value></data>
+  <data name="Result_Critical" xml:space="preserve"><value>Crítico</value></data>
+  <data name="Level_Warning" xml:space="preserve"><value>Advertencia</value></data>
+  <data name="Level_Critical" xml:space="preserve"><value>Crítico</value></data>
+  <data name="Skipped_None" xml:space="preserve"><value>Se evaluaron todos los datos previstos.</value></data>
+  <data name="Skipped_One" xml:space="preserve"><value>1 dato no se pudo evaluar.</value></data>
+  <data name="Skipped_Format" xml:space="preserve"><value>{0} datos no se pudieron evaluar.</value></data>
+  <data name="Column_Level" xml:space="preserve"><value>Nivel</value></data>
+  <data name="Column_Component" xml:space="preserve"><value>Componente</value></data>
+  <data name="Column_Detail" xml:space="preserve"><value>Detalle</value></data>
+  <data name="Column_Data" xml:space="preserve"><value>Dato</value></data>
+  <data name="Column_Reason" xml:space="preserve"><value>Motivo</value></data>
+  <data name="Report_Title" xml:space="preserve"><value>Informe técnico</value></data>
+  <data name="Report_Client" xml:space="preserve"><value>Cliente</value></data>
+  <data name="Report_Technician" xml:space="preserve"><value>Técnico</value></data>
+  <data name="Report_Order" xml:space="preserve"><value>Orden</value></data>
+  <data name="Report_Notes" xml:space="preserve"><value>Observaciones del técnico</value></data>
+  <data name="Report_Result" xml:space="preserve"><value>Resultado</value></data>
+  <data name="Report_LimitsNote" xml:space="preserve"><value>Los límites son valores generales. Cada modelo tiene los suyos, definidos por el fabricante.</value></data>
+  <data name="Report_Inventory" xml:space="preserve"><value>Ficha técnica</value></data>
+  <data name="Report_HiddenNote" xml:space="preserve"><value>Se ocultaron el nombre del equipo, los números de serie y las direcciones de red.</value></data>
+  <data name="Report_Performance" xml:space="preserve"><value>Resumen de rendimiento</value></data>
+  <data name="Report_DurationFormat" xml:space="preserve"><value>Tiempo medido: {0}.</value></data>
+  <data name="Report_ShortSession" xml:space="preserve"><value>La medición duró menos de 5 minutos, así que este resumen es poco representativo.</value></data>
+  <data name="Report_Disks" xml:space="preserve"><value>Salud de los discos</value></data>
+  <data name="Report_TemperatureNowMax" xml:space="preserve"><value>Temperatura actual / máxima</value></data>
+  <data name="Report_AllSensors" xml:space="preserve"><value>Detalle de todos los sensores</value></data>
+  <data name="Report_Missing" xml:space="preserve"><value>Datos no disponibles</value></data>
+  <data name="Report_FooterFormat" xml:space="preserve"><value>NX Computer · Generado con NX Diagnostic {0}</value></data>
+  <data name="Report_PageOf" xml:space="preserve"><value>Página </value></data>
+  <data name="Report_PageSeparator" xml:space="preserve"><value> de </value></data>
+  <data name="Report_Logo" xml:space="preserve"><value>Logo</value></data>
+  <data name="Page_Report" xml:space="preserve"><value>Informe</value></data>
+  <data name="Report_Data" xml:space="preserve"><value>Datos del informe</value></data>
+  <data name="Report_Sections" xml:space="preserve"><value>Qué incluir</value></data>
+  <data name="Report_PickLogo" xml:space="preserve"><value>Elegir otro logo</value></data>
+  <data name="Report_RemoveLogo" xml:space="preserve"><value>Usar el de NX Computer</value></data>
+  <data name="Report_NoLogo" xml:space="preserve"><value>Logo de NX Computer</value></data>
+  <data name="Report_Images" xml:space="preserve"><value>Imágenes</value></data>
+  <data name="Report_BadLogo" xml:space="preserve"><value>No se pudo abrir esa imagen. Probá con un PNG o JPG.</value></data>
+  <data name="Report_LogoMissing" xml:space="preserve"><value>Salió con el logo de NX Computer porque no se encontró la imagen elegida.</value></data>
+  <data name="Report_Hide" xml:space="preserve"><value>Ocultar nombre del equipo, números de serie y direcciones de red</value></data>
+  <data name="Report_AllSensorsHint" xml:space="preserve"><value>Detalle de todos los sensores (suma varias páginas)</value></data>
+  <data name="Report_ExportPdf" xml:space="preserve"><value>Exportar PDF</value></data>
+  <data name="Report_ExportWord" xml:space="preserve"><value>Exportar Word</value></data>
+  <data name="Report_Working" xml:space="preserve"><value>Preparando el informe…</value></data>
+  <data name="Report_SavedFormat" xml:space="preserve"><value>Se guardó {0}.</value></data>
+  <data name="Report_SaveFailedFormat" xml:space="preserve"><value>No se pudo guardar: {0}</value></data>
+  <data name="Report_Failed" xml:space="preserve"><value>No se pudo crear el informe. El detalle quedó en el registro.</value></data>
+  <data name="Report_Retry" xml:space="preserve"><value>Elegir otra ubicación</value></data>
+  <data name="Report_Open" xml:space="preserve"><value>Abrir</value></data>
+  <data name="Report_ShowInFolder" xml:space="preserve"><value>Mostrar en la carpeta</value></data>
+  <data name="Report_WaitHint" xml:space="preserve"><value>Conviene esperar al menos 5 minutos antes de exportar.</value></data>
+  <data name="Alerts_Title" xml:space="preserve"><value>Alertas</value></data>
+  <data name="Alerts_SkippedTitle" xml:space="preserve"><value>Datos no evaluados</value></data>
+  <data name="DevelopedBy" xml:space="preserve"><value>Desarrollado por</value></data>
+  <data name="Interval_Title" xml:space="preserve"><value>Intervalo de lectura</value></data>
+  <data name="Interval_Description" xml:space="preserve"><value>Cada cuánto se leen los sensores. Un intervalo corto muestra más detalle y usa más procesador.</value></data>
+  <data name="Interval_One" xml:space="preserve"><value>1 segundo</value></data>
+  <data name="Interval_Format" xml:space="preserve"><value>{0} segundos</value></data>
+  <data name="Limits_Title" xml:space="preserve"><value>Límites de las alertas</value></data>
+  <data name="Limits_Description" xml:space="preserve"><value>Cada cambio se aplica al instante. Son valores generales: conviene revisar los del fabricante.</value></data>
+  <data name="Limits_Restore" xml:space="preserve"><value>Restaurar valores originales</value></data>
+  <data name="Limit_Cpu" xml:space="preserve"><value>Temperatura del procesador</value></data>
+  <data name="Limit_Gpu" xml:space="preserve"><value>Temperatura de la placa de video</value></data>
+  <data name="Limit_Nvme" xml:space="preserve"><value>Temperatura de SSD NVMe</value></data>
+  <data name="Limit_Ssd" xml:space="preserve"><value>Temperatura de SSD SATA</value></data>
+  <data name="Limit_Hdd" xml:space="preserve"><value>Temperatura de disco mecánico</value></data>
+  <data name="Limit_Wear" xml:space="preserve"><value>Desgaste de SSD</value></data>
+  <data name="Limit_Memory" xml:space="preserve"><value>Memoria RAM en uso</value></data>
+  <data name="Limit_FreeSpace" xml:space="preserve"><value>Espacio libre en el disco de Windows</value></data>
+  <data name="Limit_NameFormat" xml:space="preserve"><value>{0} ({1})</value></data>
+  <data name="Limit_BothFormat" xml:space="preserve"><value>{0}: advertencia {1}, crítico {2}</value></data>
+  <data name="Limit_WarningFormat" xml:space="preserve"><value>{0}: advertencia {1}</value></data>
+  <data name="Limit_ErrorHigherFormat" xml:space="preserve"><value>No se aplicó: el valor crítico tiene que ser mayor que el de advertencia, y ambos entre {2} y {3}. Siguen vigentes {0} y {1}.</value></data>
+  <data name="Limit_ErrorLowerFormat" xml:space="preserve"><value>No se aplicó: el valor crítico tiene que ser menor que el de advertencia, y ambos entre {2} y {3}. Siguen vigentes {0} y {1}.</value></data>
+  <data name="Limit_ErrorRangeFormat" xml:space="preserve"><value>No se aplicó: tiene que estar entre {2} y {3}. Sigue vigente {0}.</value></data>
+  <data name="Report_CustomLimitsFormat" xml:space="preserve"><value>Para este informe se usaron límites distintos de los habituales. {0}.</value></data>
+</root>

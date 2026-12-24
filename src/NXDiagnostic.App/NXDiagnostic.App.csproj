@@ -1,0 +1,25 @@
+﻿<Project Sdk="Microsoft.NET.Sdk">
+  <PropertyGroup>
+    <OutputType>WinExe</OutputType>
+    <TargetFramework>net10.0-windows</TargetFramework>
+    <UseWPF>true</UseWPF>
+    <AssemblyName>NXDiagnostic</AssemblyName>
+    <ApplicationIcon>Assets/app.ico</ApplicationIcon>
+    <ApplicationManifest>app.manifest</ApplicationManifest>
+  </PropertyGroup>
+  <!-- One self-contained file, not compressed: compressing it costs about 100 MB of memory while running.
+       dotnet publish src/NXDiagnostic.App -c Release -o artifacts -->
+  <PropertyGroup Condition="'$(Configuration)' == 'Release'">
+    <RuntimeIdentifier>win-x64</RuntimeIdentifier>
+    <SelfContained>true</SelfContained>
+    <PublishSingleFile>true</PublishSingleFile>
+    <IncludeNativeLibrariesForSelfExtract>true</IncludeNativeLibrariesForSelfExtract>
+  </PropertyGroup>
+  <ItemGroup>
+    <PackageReference Include="CommunityToolkit.Mvvm" Version="8.4.2" />
+    <PackageReference Include="WPF-UI" Version="4.3.0" />
+    <ProjectReference Include="../NXDiagnostic.Core/NXDiagnostic.Core.csproj" />
+    <ProjectReference Include="../NXDiagnostic.Hardware/NXDiagnostic.Hardware.csproj" />
+    <ProjectReference Include="../NXDiagnostic.Reports/NXDiagnostic.Reports.csproj" />
+  </ItemGroup>
+</Project>

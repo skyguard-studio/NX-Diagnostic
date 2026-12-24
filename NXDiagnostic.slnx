@@ -1,0 +1,11 @@
+<Solution>
+  <Folder Name="/src/">
+    <Project Path="src/NXDiagnostic.App/NXDiagnostic.App.csproj" />
+    <Project Path="src/NXDiagnostic.Core/NXDiagnostic.Core.csproj" />
+    <Project Path="src/NXDiagnostic.Hardware/NXDiagnostic.Hardware.csproj" />
+    <Project Path="src/NXDiagnostic.Reports/NXDiagnostic.Reports.csproj" />
+  </Folder>
+  <Folder Name="/tests/">
+    <Project Path="tests/NXDiagnostic.Tests/NXDiagnostic.Tests.csproj" />
+  </Folder>
+</Solution>

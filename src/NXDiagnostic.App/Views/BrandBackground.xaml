@@ -1,0 +1,43 @@
+<UserControl x:Class="NXDiagnostic.App.Views.BrandBackground"
+             xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             IsHitTestVisible="False" Focusable="False">
+    <!-- Soft gradients instead of blur effects: the glass panels on top cost nothing to redraw. -->
+    <Grid ClipToBounds="True" Background="#FF06040C">
+        <Rectangle>
+            <Rectangle.Fill>
+                <RadialGradientBrush Center="0.05,0" GradientOrigin="0.05,0" RadiusX="0.6" RadiusY="0.75">
+                    <GradientStop Color="#A04A1FB8" Offset="0" />
+                    <GradientStop Color="#40331580" Offset="0.5" />
+                    <GradientStop Color="#00331580" Offset="1" />
+                </RadialGradientBrush>
+            </Rectangle.Fill>
+        </Rectangle>
+        <Rectangle>
+            <Rectangle.Fill>
+                <RadialGradientBrush Center="1,1" GradientOrigin="1,1" RadiusX="0.65" RadiusY="0.8">
+                    <GradientStop Color="#904A1FB8" Offset="0" />
+                    <GradientStop Color="#38331580" Offset="0.5" />
+                    <GradientStop Color="#00331580" Offset="1" />
+                </RadialGradientBrush>
+            </Rectangle.Fill>
+        </Rectangle>
+        <!-- Light seen through frosted glass: wide and faint, so it never competes with the text. -->
+        <Canvas HorizontalAlignment="Left" VerticalAlignment="Top">
+            <Line X1="-20" Y1="300" X2="300" Y2="-20" StrokeThickness="34" Stroke="{StaticResource BrandLine}" Opacity="0.05" />
+            <Line X1="-20" Y1="300" X2="300" Y2="-20" StrokeThickness="20" Stroke="{StaticResource BrandLine}" Opacity="0.065" />
+            <Line X1="-20" Y1="300" X2="300" Y2="-20" StrokeThickness="9" Stroke="{StaticResource BrandLine}" Opacity="0.09" />
+            <Line X1="-20" Y1="300" X2="300" Y2="-20" StrokeThickness="1" Stroke="{StaticResource BrandLine}" Opacity="0.3" />
+        </Canvas>
+        <Canvas HorizontalAlignment="Right" VerticalAlignment="Bottom">
+            <Line X1="-420" Y1="20" X2="20" Y2="-420" StrokeThickness="34" Stroke="{StaticResource BrandLine}" Opacity="0.05" />
+            <Line X1="-420" Y1="20" X2="20" Y2="-420" StrokeThickness="20" Stroke="{StaticResource BrandLine}" Opacity="0.065" />
+            <Line X1="-420" Y1="20" X2="20" Y2="-420" StrokeThickness="9" Stroke="{StaticResource BrandLine}" Opacity="0.09" />
+            <Line X1="-420" Y1="20" X2="20" Y2="-420" StrokeThickness="1" Stroke="{StaticResource BrandLine}" Opacity="0.3" />
+            <Line X1="-170" Y1="20" X2="20" Y2="-170" StrokeThickness="34" Stroke="{StaticResource BrandLine}" Opacity="0.035" />
+            <Line X1="-170" Y1="20" X2="20" Y2="-170" StrokeThickness="20" Stroke="{StaticResource BrandLine}" Opacity="0.045" />
+            <Line X1="-170" Y1="20" X2="20" Y2="-170" StrokeThickness="9" Stroke="{StaticResource BrandLine}" Opacity="0.063" />
+            <Line X1="-170" Y1="20" X2="20" Y2="-170" StrokeThickness="1" Stroke="{StaticResource BrandLine}" Opacity="0.21" />
+        </Canvas>
+    </Grid>
+</UserControl>
