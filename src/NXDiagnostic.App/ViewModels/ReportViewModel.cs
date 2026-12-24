@@ -95,7 +95,7 @@ public sealed partial class ReportViewModel : ObservableObject, IPage
     private Task ExportWordAsync() => ExportAsync(ReportFormat.Word);
 
     [RelayCommand]
-    private Task RetryAsync() => ExportAsync(_lastFormat);
+    private Task RetryAsync() => ExportAsync(_lastFormat, choosePlace: true);
 
     [RelayCommand]
     private void Open() => TryShell(_files.Open);
@@ -131,7 +131,7 @@ public sealed partial class ReportViewModel : ObservableObject, IPage
         Remember();
     }
 
-    private async Task ExportAsync(ReportFormat format)
+    private async Task ExportAsync(ReportFormat format, bool choosePlace = false)
     {
         _lastFormat = format;
         Clear();
@@ -142,7 +142,8 @@ public sealed partial class ReportViewModel : ObservableObject, IPage
             await _sources.Hardware.WhenLoadedAsync();
 
             var created = DateTime.Now;
-            if (_files.AskSavePath(ReportBuilder.SuggestName(_sources.Hardware.Inventory, HidePersonalData, created), format) is not { } path)
+            var name = ReportBuilder.SuggestName(_sources.Hardware.Inventory, HidePersonalData, created);
+            if ((choosePlace ? _files.AskSavePath(name, format) : _files.DefaultPath(name, format)) is not { } path)
             {
                 Clear();
                 return;
@@ -166,7 +167,7 @@ public sealed partial class ReportViewModel : ObservableObject, IPage
             }
 
             _savedPath = path;
-            var saved = string.Format(Strings.Report_SavedFormat, Path.GetFileName(path));
+            var saved = string.Format(Strings.Report_SavedFormat, Path.Combine(Path.GetFileName(Path.GetDirectoryName(path)) ?? "", Path.GetFileName(path)));
             Show(logoFailed ? $"{saved} {Strings.Report_LogoMissing}" : saved, isError: false);
             IsSaved = true;
 

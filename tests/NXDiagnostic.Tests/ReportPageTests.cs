@@ -54,8 +54,10 @@ public sealed class ReportPageTests : IDisposable
         Assert.True(page is { IsError: false, CanRetry: false, IsSaved: true });
         Assert.EndsWith(".Pdf", _files.Path);
 
-        _files.Path = null;
+        _files.Failure = new IOException("en uso");
         await page.ExportPdfCommand.ExecuteAsync(null);
+        _files.Path = null;
+        await page.RetryCommand.ExecuteAsync(null);
         Assert.False(page.HasMessage);
     }
 
@@ -70,6 +72,18 @@ public sealed class ReportPageTests : IDisposable
 
         Assert.True(page.IsSaved);
         Assert.Contains(Strings.Report_LogoMissing, page.Message);
+    }
+
+    [Fact]
+    public async Task Reports_go_to_their_folder_without_replacing_each_other()
+    {
+        var folder = Path.Combine(_folder.FullName, ReportFiles.FolderName);
+        var files = new ReportFiles(folder);
+
+        for (var i = 0; i < 2; i++)
+            await files.SaveAsync(files.DefaultPath("informe", ReportFormat.Pdf), [1]);
+
+        Assert.Equal(["informe.pdf", "informe_2.pdf"], Directory.GetFiles(folder).Select(Path.GetFileName).Order(StringComparer.Ordinal));
     }
 
     [Fact]
@@ -104,6 +118,8 @@ public sealed class ReportPageTests : IDisposable
         public Exception? Failure { get; set; }
 
         public byte[]? Saved { get; private set; }
+
+        public string DefaultPath(string name, ReportFormat format) => Path = $"informe.{format}";
 
         public string? AskSavePath(string name, ReportFormat format) => Path is null ? null : Path = $"informe.{format}";
 

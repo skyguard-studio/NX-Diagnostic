@@ -134,7 +134,7 @@ Los números son ilustrativos.
 - **Resumen:** CPU, GPU, RAM, discos, red, alertas y un gráfico.
 - **Hardware:** equipo, CPU, placa madre, BIOS, RAM por módulo, GPU, monitores, discos y particiones, red, batería si hay, y Windows (versión, TPM, Secure Boot).
 - **Sensores:** tabla por componente con actual, mínimo, máximo y promedio, buscador y gráfico de los sensores elegidos.
-- **Informe:** secciones a incluir, logo y exportación. No pide datos del cliente ni del técnico.
+- **Informe:** secciones a incluir, logo y exportación a la carpeta `reportes`, junto al programa. No pide datos del cliente ni del técnico.
 - **Ajustes:** intervalo, límites de alertas, permisos, driver y modo seguro. El logo se recuerda desde Informe.
 
 ## 7. Sesión y estadísticas

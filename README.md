@@ -25,7 +25,7 @@ Requiere Windows 10 22H2 o Windows 11, de 64 bits. Como el programa no tiene fir
 Get-FileHash .\NXDiagnostic.exe
 ```
 
-La configuración y el registro de errores se guardan junto al `.exe`.
+Los informes se guardan en la carpeta `reportes`, junto al `.exe`. La configuración y el registro de errores también quedan ahí al lado.
 
 ## Qué se ve según los permisos
 
@@ -45,12 +45,10 @@ Si el programa o la PC se cierran de golpe al leer sensores, el próximo inicio 
 
 ## Estado
 
-Versión 0.9.1, probada en una PC de escritorio con AMD Ryzen 7 2700X, Radeon RX 580 y Windows 11.
+Versión 0.9.2, probada en una PC de escritorio con AMD Ryzen 7 2700X, Radeon RX 580 y Windows 11. Incluye el modo administrador, y la instalación, el uso y la desinstalación de PawnIO.
 
 Falta probar:
 
-- La instalación y desinstalación de PawnIO, y los sensores que dependen de él.
-- Los datos que requieren abrir el programa como administrador.
 - Procesadores Intel, placas NVIDIA, notebooks y Windows 10.
 
 ## Compilar
