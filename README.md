@@ -77,7 +77,9 @@ El segundo comando corre las pruebas y deja en `artifacts\release` el `.zip` y s
 
 ## Licencia
 
-© 2026 NX Computer. Todos los derechos reservados: el código no se puede usar, copiar ni distribuir sin autorización (ver [LICENSE](LICENSE)).
+El programa se puede descargar y usar gratis, sin modificarlo, para uso personal o profesional. No se permite venderlo, modificarlo ni redistribuirlo. El código se publica solo para consulta (ver [LICENSE](LICENSE)).
+
+© 2026 NX Computer. Todos los derechos reservados.
 
 Los componentes de terceros y sus licencias están en [THIRD-PARTY-NOTICES.md](THIRD-PARTY-NOTICES.md).
 
